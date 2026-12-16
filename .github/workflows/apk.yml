@@ -31,20 +31,10 @@ jobs:
           {"appId":"com.kingtrading.shop","appName":"مؤسسة الملك","webDir":"www","server":{"url":"https://kly557359-ux.github.io/the-king-/","androidScheme":"https"},"plugins":{"FirebaseAuthentication":{"skipNativeAuth":true,"providers":["google.com"]}}}
           EOF
           npx cap add android
-          {
-            curl -fsSL https://kly557359-ux.github.io/the-king-/icon-512.png -o logo.png
-            for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
-              IFS=: read n l f <<< "$d"; R=android/app/src/main/res/mipmap-$n; i=$((f*62/100))
-              convert logo.png -resize ${l}x${l} $R/ic_launcher.png
-              cp $R/ic_launcher.png $R/ic_launcher_round.png
-              convert logo.png -resize ${i}x${i} -background none -gravity center -extent ${f}x${f} $R/ic_launcher_foreground.png
-            done
-            sed -i 's/#FFFFFF/#0E0D0C/I' android/app/src/main/res/values/ic_launcher_background.xml
-          } || echo "icon step skipped"
           cp google-services.json android/app/
           sed -i '0,/ext {/s//ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
           npx cap sync android
-          cd android && ./gradlew assembleDebug
+          cd android && ./gradlew assembleDebug -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
       - name: Show signature
         continue-on-error: true
         run: |
