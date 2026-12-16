@@ -60,7 +60,13 @@ jobs:
           sed -i '0,/ext {/s//ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
-          cd android && ./gradlew assembleDebug -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
+          cd android
+          ok=0
+          for t in 1 2 3; do
+            ./gradlew assembleDebug -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android && ok=1 && break
+            echo "retry $t after 60s"; sleep 60
+          done
+          [ $ok = 1 ]
       - name: Show signature
         continue-on-error: true
         run: |
