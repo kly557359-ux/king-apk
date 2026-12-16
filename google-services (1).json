@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "552177523279",
+    "project_id": "matjark-a7d67",
+    "storage_bucket": "matjark-a7d67.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:552177523279:android:8c4c2eb008aaa0c042683a",
+        "android_client_info": {
+          "package_name": "com.kingtrading.shop"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "552177523279-b37m2au9h2qbr686hihvi80lqt3f998s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.kingtrading.shop",
+            "certificate_hash": "1df0e1538fe53d97c2054f1b33e645dadfaa2311"
+          }
+        },
+        {
+          "client_id": "552177523279-ti22b3t75lkj43fil9a8i2tjainkatjq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAC-35rLcsPYl8L7_q1qaB06-kyHMl-gKc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "552177523279-bg2cqtrauf75vbhaab1udihr4q3lkj0d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
