@@ -46,8 +46,15 @@ jobs:
                 cp $R/ic_launcher.png $R/ic_launcher_round.png
                 convert logo.png -resize ${i}x${i} -background none -gravity center -extent ${f}x${f} PNG32:$R/ic_launcher_foreground.png
               done
-              sed -i 's/#FFFFFF/#0E0D0C/I' android/app/src/main/res/values/ic_launcher_background.xml
-            } || echo "icon step skipped"
+              X=android/app/src/main/res
+              rm -f $X/drawable-v24/ic_launcher_foreground.xml $X/drawable/ic_launcher_background.xml
+              mkdir -p $X/mipmap-anydpi-v26 $X/values
+              printf '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="ic_launcher_background">#0E0D0C</color></resources>\n' > $X/values/ic_launcher_background.xml
+              for n in ic_launcher ic_launcher_round; do
+                printf '<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@color/ic_launcher_background"/><foreground android:drawable="@mipmap/ic_launcher_foreground"/></adaptive-icon>\n' > $X/mipmap-anydpi-v26/$n.xml
+              done
+              echo "ICON APPLIED"; ls $X/mipmap-xxxhdpi
+            } || echo "ICON FAILED"
           fi
           cp google-services.json android/app/
           sed -i '0,/ext {/s//ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
