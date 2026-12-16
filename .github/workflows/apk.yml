@@ -38,6 +38,8 @@ jobs:
           sed -i '0,/ext {/s//ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
           npx cap sync android
           cd android && ./gradlew assembleDebug
+      - name: Show signature
+        run: keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
