@@ -26,6 +26,7 @@ jobs:
           echo "$KS" | base64 -d > ~/.android/debug.keystore
           B=https://kly557359-ux.github.io/the-king-
           curl -fsSL $B/app-icon.png -o assets/icon-only.png && curl -fsSL $B/app-icon-fg.png -o assets/icon-foreground.png && curl -fsSL $B/app-splash.png -o assets/splash.png || echo "no icons, using default"
+          python3 -c "import zlib,struct as s;w=1024;r=b'\x00'+bytes([14,13,12])*w;d=zlib.compress(r*w);c=lambda t,b:s.pack('>I',len(b))+t+b+s.pack('>I',zlib.crc32(t+b));open('assets/icon-background.png','wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',s.pack('>IIBBBBB',w,w,8,2,0,0,0))+c(b'IDAT',d)+c(b'IEND',b''))"
           npm init -y > /dev/null
           npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase
           npm i -D @capacitor/assets
