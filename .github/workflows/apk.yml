@@ -25,17 +25,23 @@ jobs:
           mkdir -p www assets ~/.android && echo '<!doctype html><title>King</title>' > www/index.html
           echo "$KS" | base64 -d > ~/.android/debug.keystore
           B=https://kly557359-ux.github.io/the-king-
-          curl -fsSL $B/app-icon.png -o assets/icon-only.png && curl -fsSL $B/app-icon-fg.png -o assets/icon-foreground.png && curl -fsSL $B/app-splash.png -o assets/splash.png || echo "no icons, using default"
-          python3 -c "import zlib,struct as s;w=1024;r=b'\x00'+bytes([14,13,12])*w;d=zlib.compress(r*w);c=lambda t,b:s.pack('>I',len(b))+t+b+s.pack('>I',zlib.crc32(t+b));open('assets/icon-background.png','wb').write(b'\x89PNG\r\n\x1a\n'+c(b'IHDR',s.pack('>IIBBBBB',w,w,8,2,0,0,0))+c(b'IDAT',d)+c(b'IEND',b''))"
           npm init -y > /dev/null
           npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase
-          npm i -D @capacitor/assets
           cat > capacitor.config.json <<'EOF'
           {"appId":"com.kingtrading.shop","appName":"مؤسسة الملك","webDir":"www","server":{"url":"https://kly557359-ux.github.io/the-king-/","androidScheme":"https"},"plugins":{"FirebaseAuthentication":{"skipNativeAuth":true,"providers":["google.com"]}}}
           EOF
           npx cap add android
+          {
+            curl -fsSL https://kly557359-ux.github.io/the-king-/icon-512.png -o logo.png
+            for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+              IFS=: read n l f <<< "$d"; R=android/app/src/main/res/mipmap-$n; i=$((f*62/100))
+              convert logo.png -resize ${l}x${l} $R/ic_launcher.png
+              cp $R/ic_launcher.png $R/ic_launcher_round.png
+              convert logo.png -resize ${i}x${i} -background none -gravity center -extent ${f}x${f} $R/ic_launcher_foreground.png
+            done
+            sed -i 's/#FFFFFF/#0E0D0C/I' android/app/src/main/res/values/ic_launcher_background.xml
+          } || echo "icon step skipped"
           cp google-services.json android/app/
-          test -f assets/icon-only.png && npx capacitor-assets generate --android --iconBackgroundColor '#0E0D0C' --splashBackgroundColor '#0E0D0C' || true
           sed -i '0,/ext {/s//ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
           npx cap sync android
           cd android && ./gradlew assembleDebug
