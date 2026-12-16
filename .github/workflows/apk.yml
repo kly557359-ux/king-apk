@@ -5,7 +5,7 @@ on:
       with_icons:
         description: 'Build with my logo icon'
         type: boolean
-        default: true
+        default: false
   push:
     branches: [main]
 permissions:
@@ -32,7 +32,7 @@ jobs:
           echo "$KS" | base64 -d > ~/.android/debug.keystore
           B=https://kly557359-ux.github.io/the-king-
           npm init -y > /dev/null
-          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase @capacitor/push-notifications @capacitor/geolocation @capacitor/filesystem @capacitor/share
           cat > capacitor.config.json <<'EOF'
           {"appId":"com.kingtrading.shop","appName":"مؤسسة الملك","webDir":"www","server":{"url":"https://kly557359-ux.github.io/the-king-/","androidScheme":"https"},"plugins":{"FirebaseAuthentication":{"skipNativeAuth":true,"providers":["google.com"]}}}
           EOF
@@ -58,6 +58,7 @@ jobs:
           fi
           cp google-services.json android/app/
           sed -i '0,/ext {/s//ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
           cd android && ./gradlew assembleDebug -Pandroid.injected.signing.store.file="$HOME/.android/debug.keystore" -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
       - name: Show signature
