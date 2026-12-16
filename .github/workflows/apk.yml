@@ -5,7 +5,7 @@ on:
       with_icons:
         description: 'Build with my logo icon'
         type: boolean
-        default: false
+        default: true
   push:
     branches: [main]
 permissions:
