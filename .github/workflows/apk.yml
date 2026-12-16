@@ -1,6 +1,11 @@
 name: Build APK
 on:
   workflow_dispatch:
+    inputs:
+      with_icons:
+        description: 'Build with my logo icon'
+        type: boolean
+        default: false
   push:
     branches: [main]
 permissions:
@@ -19,6 +24,7 @@ jobs:
           java-version: 21
       - name: Build
         env:
+          ICONS: ${{ github.event.inputs.with_icons }}
           KS: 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
         run: |
           test -f google-services.json || (echo "Upload google-services.json first" && exit 1)
@@ -31,6 +37,18 @@ jobs:
           {"appId":"com.kingtrading.shop","appName":"مؤسسة الملك","webDir":"www","server":{"url":"https://kly557359-ux.github.io/the-king-/","androidScheme":"https"},"plugins":{"FirebaseAuthentication":{"skipNativeAuth":true,"providers":["google.com"]}}}
           EOF
           npx cap add android
+          if [ "$ICONS" = "true" ]; then
+            {
+              curl -fsSL https://kly557359-ux.github.io/the-king-/icon-512.png -o logo.png
+              for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+                IFS=: read n l f <<< "$d"; R=android/app/src/main/res/mipmap-$n; i=$((f*62/100))
+                convert logo.png -resize ${l}x${l} PNG32:$R/ic_launcher.png
+                cp $R/ic_launcher.png $R/ic_launcher_round.png
+                convert logo.png -resize ${i}x${i} -background none -gravity center -extent ${f}x${f} PNG32:$R/ic_launcher_foreground.png
+              done
+              sed -i 's/#FFFFFF/#0E0D0C/I' android/app/src/main/res/values/ic_launcher_background.xml
+            } || echo "icon step skipped"
+          fi
           cp google-services.json android/app/
           sed -i '0,/ext {/s//ext {\n    rgcfaIncludeGoogle = true/' android/variables.gradle
           npx cap sync android
@@ -42,6 +60,6 @@ jobs:
           $AS verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA-1" || true
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-${{ github.run_number }}
+          tag_name: apk-${{ github.run_number }}${{ github.event.inputs.with_icons == 'true' && '-icons' || '' }}
           name: APK ${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
