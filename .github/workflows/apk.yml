@@ -40,7 +40,10 @@ jobs:
           npx cap sync android
           cd android && ./gradlew assembleDebug
       - name: Show signature
-        run: keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1"
+        continue-on-error: true
+        run: |
+          AS=$(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1)
+          $AS verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -i "SHA-1" || true
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
