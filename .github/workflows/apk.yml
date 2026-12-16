@@ -32,7 +32,7 @@ jobs:
           echo "$KS" | base64 -d > ~/.android/debug.keystore
           B=https://kly557359-ux.github.io/the-king-
           npm init -y > /dev/null
-          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase @capacitor/push-notifications @capacitor/geolocation @capacitor/filesystem @capacitor/share
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor-firebase/authentication firebase @capacitor/push-notifications @capacitor/geolocation @capacitor/share
           cat > capacitor.config.json <<'EOF'
           {"appId":"com.kingtrading.shop","appName":"مؤسسة الملك","webDir":"www","server":{"url":"https://kly557359-ux.github.io/the-king-/","androidScheme":"https"},"plugins":{"FirebaseAuthentication":{"skipNativeAuth":true,"providers":["google.com"]}}}
           EOF
